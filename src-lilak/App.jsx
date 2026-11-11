@@ -1,3 +1,4 @@
+import Select from 'lilak-ui/components/Select.jsx'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Html5Qrcode } from 'html5-qrcode'   // bundled (was a unpkg CDN <script>)
 import {
@@ -844,13 +845,13 @@ function App() {
     applyTheme()
     // White top/bottom bars; brand pink for focus/selection accents.
     const navTheme = {
-      '--nav-bg': '#ffffff',
-      '--nav-border': '#e7e9ee',
-      '--nav-accent': '#f3f4f7',
-      '--nav-text': '#1b2330',
-      '--nav-text-muted': '#8a93a3',
-      '--selection-bg': '#e7ecf3',
-      '--border-focus': BRAND,
+      '--dock-nav-bg': '#ffffff',
+      '--dock-nav-border': '#e7e9ee',
+      '--dock-nav-accent': '#f3f4f7',
+      '--dock-nav-text': '#1b2330',
+      '--dock-nav-text-muted': '#8a93a3',
+      '--dock-selection-bg': '#e7ecf3',
+      '--dock-border-focus': BRAND,
       '--brand': BRAND,
       // IBM Plex for text; D2Coding (loaded by the kit's loadFonts) for asset numbers.
       '--font-sans': "'IBM Plex Sans', 'IBM Plex Sans KR', ui-sans-serif, system-ui, sans-serif",
@@ -2219,10 +2220,10 @@ function EditField({ field, form, setForm, classOptions }) {
     return (
       <label>
         {field.label}
-        <select className="edit-select" value={cur} onChange={(e) => set(e.target.value)}>
+        <Select className="edit-select" value={cur} onChange={(e) => set(e.target.value)}>
           <option value="">(선택 안 함)</option>
           {withCur.map((n) => <option key={n} value={n}>{n}</option>)}
-        </select>
+        </Select>
       </label>
     )
   }
@@ -2457,10 +2458,10 @@ function NewAssetCard({ onCreate, onImportAssets, existingIds = [], classOptions
                 <div className="map-list">
                   {EDIT_FIELDS.map((f) => (
                     <div className="map-row" key={f.key}>
-                      <select className="edit-select" value={mapping[f.key] || ''} onChange={(e) => setMapping((m) => ({ ...m, [f.key]: e.target.value }))}>
+                      <Select className="edit-select" value={mapping[f.key] || ''} onChange={(e) => setMapping((m) => ({ ...m, [f.key]: e.target.value }))}>
                         <option value="">(연결 안 함)</option>
                         {headers.map((h, i) => <option key={`${h}-${i}`} value={h}>{h || `(빈 열 ${i + 1})`}</option>)}
-                      </select>
+                      </Select>
                       <span className="map-arrow">→</span>
                       <span className="map-field">{f.label}{f.required ? ' *' : ''}</span>
                     </div>
